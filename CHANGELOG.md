@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.8
+
+- Fixes actor-sheet drops when a compendium item resolves to an index entry. Compendium drops follow the usual sheet workflow, and linked equipment transfers between actors retain their existing behavior.
+
 ## 0.3.7
 
 - Uses libWrapper, when it is installed, for the three methods equipment trees extend: the actor's `prepareData` and the dnd5e cast activity's `use` and `getCachedSpellData`. They now chain cleanly with other modules' wrappers, and libWrapper no longer warns that KG Skill Trees and DAE (which wraps `prepareData` too) "modify the same FoundryVTT functionality". Without libWrapper, they are patched in place as before. No change in behavior.

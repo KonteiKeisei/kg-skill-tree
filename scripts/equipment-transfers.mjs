@@ -87,7 +87,9 @@ export function registerEquipmentTransfers({request,changed}){
  // Core and Tidy both call this hook before their copy/create workflow.
  Hooks.on('dropActorSheetData',(actor,sheet,data)=>{
   if(data.type!=='Item'||!data.uuid||isEquipmentPile(actor))return;
-  const item=foundry.utils.fromUuidSync(data.uuid);if(!item?.getFlag(MODULE_ID,'equipment')||item.pack||item.actor?.uuid===actor.uuid)return;
+  // Compendium UUIDs can resolve to plain index entries instead of loaded Items.
+  const item=foundry.utils.fromUuidSync(data.uuid);
+  if(typeof item?.getFlag!=='function'||item.pack||item.actor?.uuid===actor.uuid||!item.getFlag(MODULE_ID,'equipment'))return;
   if(!actor.isOwner||!item.isOwner)return;
   request('transfer',{itemUuid:item.uuid,targetActorUuid:actor.uuid}).catch(err=>ui.notifications.error(err.message));return false;
  });
